@@ -1,0 +1,95 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    background-color: #FAF8F5;
+    color: #231F20;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes wok-boil {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-2px) scale(1.03); }
+}
+
+@keyframes steam-rise {
+  0% { transform: translateY(4px) scale(0.9); opacity: 0; }
+  40% { opacity: 0.7; }
+  100% { transform: translateY(-14px) scale(1.15); opacity: 0; }
+}
+
+@keyframes wok-stir {
+  0% { transform: rotate(0deg) scale(1); }
+  25% { transform: rotate(-10deg) scale(1.04); }
+  75% { transform: rotate(10deg) scale(1.04); }
+  100% { transform: rotate(0deg) scale(1); }
+}
+
+@keyframes rain-fall {
+  0% { transform: translateY(-20px) translateX(6px); opacity: 0; }
+  20% { opacity: 0.45; }
+  100% { transform: translateY(140px) translateX(-18px); opacity: 0; }
+}
+
+@keyframes pop-toast {
+  0% { transform: translateY(10px) scale(0.92); opacity: 0; }
+  15% { transform: translateY(0) scale(1); opacity: 1; }
+  85% { transform: translateY(-4px) scale(1); opacity: 1; }
+  100% { transform: translateY(-12px) scale(0.96); opacity: 0; }
+}
+
+@keyframes lightstick-sway {
+  0%, 100% { transform: rotate(-10deg); }
+  50% { transform: rotate(10deg); }
+}
+
+.animate-wok-boil {
+  animation: wok-boil 0.9s ease-in-out infinite;
+}
+
+.animate-steam-rise {
+  animation: steam-rise 1.6s ease-out infinite;
+}
+
+.animate-wok-stir {
+  animation: wok-stir 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-rain-fall {
+  animation: rain-fall 1.1s linear infinite;
+}
+
+.animate-pop-toast {
+  animation: pop-toast 2.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-lightstick-sway {
+  animation: lightstick-sway 1.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-wok-boil,
+  .animate-steam-rise,
+  .animate-wok-stir,
+  .animate-rain-fall,
+  .animate-lightstick-sway {
+    animation: none !important;
+  }
+}
